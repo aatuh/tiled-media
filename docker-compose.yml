@@ -1,0 +1,38 @@
+services:
+  api:
+    build: ./server
+    container_name: tiled-media-api
+    environment:
+      - EXEC_ALLOWED_DIRS=${EXEC_ALLOWED_DIRS}
+      - NODE_ENV=development
+      - PORT=8000 # Internal port
+      - LOG_LEVEL=info
+      - EXEC_TIMEOUT_MS=20000
+      - CONFIG_DIR=/config
+    ports:
+      - "${APP_PORT}:8000"
+    user: "${UID}:${GID}"
+    volumes:
+      - ./server:/app
+      - api_node_modules:/app/node_modules
+      - media_data:/app/media
+      - ./config:/config:ro
+  web:
+    build: ./web
+    container_name: tiled-media-web
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+    command: ["pnpm", "dev", "--host", "0.0.0.0", "--port", "3000"]
+
+volumes:
+  api_node_modules:
+  web_node_modules:
+  media_data:

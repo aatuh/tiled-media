@@ -1,0 +1,36 @@
+[
+  {
+    "notify": {
+      "id": "comment",
+      "message": "Sample Program",
+      "position": "bottom-right",
+      "for": 10
+    }
+  },
+  {
+    "playlist": {
+      "widget": "a1",
+      "mode": "random",
+      "search": ["Search Term"]
+    }
+  },
+  {
+    "command": {
+      "widget": "x1",
+      "exec": "/config/sample_cmd.sh",
+      "args": []
+    }
+  },
+  {
+    "sleep": 5
+  },
+  {
+    "text": {
+      "widget": "t1",
+      "opacity": 0.9,
+      "for": 10,
+      "afterOpacity": 0,
+      "items": ["Hello World"]
+    }
+  }
+]

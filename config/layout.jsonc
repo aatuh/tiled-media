@@ -1,0 +1,118 @@
+{
+  "topbarPinned": true,
+  "grid": {
+    "cols": 16,
+    "rows": 10,
+    "gapPx": 8
+  },
+  "ui": {
+    "pageBg": "#f6f7f9",
+    "tileBg": "#ffffff",
+    "tileBorderColor": "#e2e5ea",
+    "tileBorderRadiusPx": 10,
+    "contentPaddingPx": 10,
+    "textColor": "#111",
+    "topbarBg": "#ffffff"
+  },
+  // Timerbar will be shown during program sleep steps
+  "timerBar": {
+    "enabled": true,
+    "position": "bottom",
+    "heightPx": 6,
+    "color": "#35a0ff",
+    "opacity": 0.95,
+    "visible": false
+  },
+  "notifications": [
+    {
+      "id": "comment",
+      "message": "Hello, world!",
+      "position": "bottom-right",
+      "for": 20
+    }
+  ],
+  "widgets": [
+    {
+      "id": "vid",
+      "type": "video",
+      "title": "Videos",
+      "path": ".host/my_videos",
+      "autoplay": true,
+      "controls": true,
+      "shuffle": true,
+      "fit": "contain",
+      "colStart": 1,
+      "rowStart": 1,
+      "colSpan": 2,
+      "rowSpan": 2
+    },
+    {
+      "id": "aud",
+      "type": "audio",
+      "title": "Audio",
+      "hidden": true,
+      "path": ".host/my_audio",
+      "autoplay": false,
+      "controls": true,
+      "shuffle": true,
+      "volume": 0.8,
+      "colStart": 3,
+      "rowStart": 1,
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "pix",
+      "type": "slideshow",
+      "title": "Slideshow",
+      "path": ".host/my_images",
+      "intervalMs": 5000,
+      "shuffle": true,
+      "fit": "contain",
+      "colStart": 3,
+      "rowStart": 2,
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "txt",
+      "type": "text",
+      "title": "Welcome",
+      "showTitle": false,
+      "path": ".",
+      "items": [
+        "Demo layout.",
+        "Edit this via layout.jsonc.",
+        "Use .docker-compose.local.yml specific to your setup."
+      ],
+      "showAll": false,
+      "intervalMs": 4000,
+      "colStart": 1,
+      "rowStart": 3,
+      "colSpan": 4,
+      "rowSpan": 1
+    },
+    {
+      "id": "prg",
+      "type": "program",
+      "title": "Program",
+      "yamlPath": "program.jsonc",
+      "colStart": 1,
+      "rowStart": 4,
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "exec",
+      "type": "exec",
+      "title": "Exec",
+      "cmd": ["/config/sample_cmd.sh"],
+      "showOutput": true,
+      "timeoutSec": 5,
+      "colStart": 3,
+      "rowStart": 4,
+      "colSpan": 2,
+      "rowSpan": 1
+    }
+  ]
+}
