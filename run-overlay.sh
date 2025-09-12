@@ -7,7 +7,7 @@ cleanup() {
   docker compose \
     --env-file "$(pwd)/.env" \
     -f "$(pwd)/../tiled-media/docker-compose.yml" \
-    -f "$(pwd)/docker-compose.yml" down
+    -f "$(pwd)/docker-compose.yml" down -v
 }
 trap cleanup INT TERM EXIT
 

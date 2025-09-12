@@ -186,6 +186,9 @@ export type Notification = {
   // Optional offsets from the chosen corner
   xOffsetPx?: number;
   yOffsetPx?: number;
+  // Optional sound to play when notification appears
+  sound?: string; // Path to sound file relative to /media (e.g., "notification.mp3")
+  soundVolume?: number; // Volume level 0..1 (default: 0.7)
 };
 
 // Global timer bar overlay shown during sleep steps.

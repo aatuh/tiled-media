@@ -51,7 +51,11 @@ services:
   api:
     volumes:
       - type: bind
-        source: /media/ # Point to your media dir
+        source: /home/user/sounds/ # E.g. notification.mp3
+        target: /app/media
+        read_only: false
+      - type: bind
+        source: /home/user/media/ # Point to your media dir
         target: /app/media/.host
         read_only: true
       - type: bind

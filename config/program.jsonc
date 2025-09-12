@@ -4,7 +4,9 @@
       "id": "comment",
       "message": "Sample Program",
       "position": "bottom-right",
-      "for": 10
+      "for": 10,
+      "sound": "notification.mp3",
+      "soundVolume": 0.8
     }
   },
   {

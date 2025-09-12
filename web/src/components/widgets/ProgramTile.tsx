@@ -6,6 +6,7 @@ import type {
   NotificationPosition,
 } from "../../types";
 import { parseJsonc } from "../../utils/jsonc";
+import { playNotificationSound } from "../../utils/notificationSound";
 
 type Props = {
   cfg: ProgramWidget;
@@ -417,6 +418,10 @@ export default function ProgramTile({ cfg, layout, onApply }: Props) {
           ? { yOffsetPx: Math.max(0, Math.floor(Number(nx.yOffsetPx))) }
           : {}),
         ...(timeoutMs > 0 ? { timeoutMs } : {}),
+        ...(nx.sound != null ? { sound: String(nx.sound) } : {}),
+        ...(nx.soundVolume != null
+          ? { soundVolume: Math.max(0, Math.min(1, Number(nx.soundVolume))) }
+          : {}),
       };
       if (active) {
         const list = Array.isArray((next as any).notifications)
@@ -427,8 +432,17 @@ export default function ProgramTile({ cfg, layout, onApply }: Props) {
         const ix = list.findIndex(
           (n) => (n.instanceId || "") === (note.instanceId || "")
         );
+        const isNewNotification = ix < 0;
         if (ix >= 0) list[ix] = { ...list[ix], ...note };
         else list.push(note);
+
+        // Play sound for new notifications
+        if (
+          isNewNotification &&
+          (note.sound || note.soundVolume !== undefined)
+        ) {
+          playNotificationSound(note.sound, note.soundVolume);
+        }
       }
       if (active && onApply && timeoutMs > 0) {
         const key = note.instanceId || id;

@@ -228,7 +228,12 @@ export default function VideoPlayer({ cfg }: Props) {
             }}
             onEnded={() => {
               if (cfg.loop) return;
-              next();
+              // For single-item playlists, restart the same video
+              if (playlist.length === 1) {
+                videoRef.current?.play();
+              } else {
+                next();
+              }
             }}
             style={{
               position: "absolute",

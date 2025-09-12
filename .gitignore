@@ -4,6 +4,9 @@
 !.dockerignore
 !.env.example
 
+server/media/**
+!server/media/.gitkeep
+
 # Logs
 logs
 *.log

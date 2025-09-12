@@ -15,7 +15,7 @@ services:
     volumes:
       - ./server:/app
       - api_node_modules:/app/node_modules
-      - media_data:/app/media
+      - ./server/media:/app/media
       - ./config:/config:ro
   web:
     build: ./web
@@ -35,4 +35,3 @@ services:
 volumes:
   api_node_modules:
   web_node_modules:
-  media_data:

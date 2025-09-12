@@ -28,7 +28,9 @@
       "id": "comment",
       "message": "Hello, world!",
       "position": "bottom-right",
-      "for": 20
+      "for": 20,
+      "sound": "notification.mp3",
+      "soundVolume": 0.7
     }
   ],
   "widgets": [

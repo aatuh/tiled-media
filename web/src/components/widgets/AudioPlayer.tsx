@@ -219,7 +219,12 @@ export default function AudioPlayer({ cfg, onPatch }: Props) {
             if (cfg.loop) {
               audioRef.current?.play();
             } else {
-              next();
+              // For single-item playlists, restart the same song
+              if (playlist.length === 1) {
+                audioRef.current?.play();
+              } else {
+                next();
+              }
             }
           }}
           style={{ display: "none" }}

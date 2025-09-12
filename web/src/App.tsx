@@ -6,6 +6,7 @@ import "./App.css";
 import { fetchLayout, saveLayout } from "./api";
 import { parseJsonc } from "./utils/jsonc";
 import NotificationBubble from "./components/widgets/NotificationBubble";
+import { playNotificationSound } from "./utils/notificationSound";
 
 const defaultLayout: LayoutConfig = {
   grid: { cols: 2, gapPx: 8 },
@@ -167,6 +168,34 @@ export default function App() {
     }
   }, [layout.notifications]);
 
+  // Track previous notifications to detect new ones and play sounds
+  const prevNotificationsRef = useRef<Notification[]>([]);
+  useEffect(() => {
+    const currentNotes = Array.isArray(layout.notifications)
+      ? layout.notifications
+      : [];
+    const prevNotes = prevNotificationsRef.current;
+
+    // Find new notifications by comparing instanceIds
+    const currentIds = new Set(currentNotes.map((n) => n.instanceId || n.id));
+    const prevIds = new Set(prevNotes.map((n) => n.instanceId || n.id));
+
+    for (const note of currentNotes) {
+      const noteId = note.instanceId || note.id;
+      if (
+        !prevIds.has(noteId) &&
+        (note.sound || note.soundVolume !== undefined)
+      ) {
+        // This is a new notification with sound properties
+        playNotificationSound(note.sound, note.soundVolume);
+      }
+    }
+
+    // Update the previous notifications reference with a deep copy
+    // to avoid reference issues that cause all notifications to reappear
+    prevNotificationsRef.current = currentNotes.map((note) => ({ ...note }));
+  }, [layout.notifications]);
+
   // On unmount, clear any pending notification timers
   useEffect(() => {
     return () => {
@@ -294,6 +323,13 @@ export default function App() {
               aria-hidden={false}
             >
               {renderNotifications(layout.notifications, (key: string) => {
+                // Clear any pending timer for this notification
+                const timer = noteTimersRef.current.get(key);
+                if (timer) {
+                  window.clearTimeout(timer);
+                  noteTimersRef.current.delete(key);
+                }
+
                 setLayout((prev) => ({
                   ...prev,
                   notifications: (prev.notifications || []).filter(
